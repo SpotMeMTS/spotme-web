@@ -1,43 +1,31 @@
 app: spotme-web
-project: spotme # Groups services (defines registry folder path)
+project: spotme
 stack: nodejs
 sonar: true
 
-docker:
-  credsId: spotme-containerregistry
-  
 custom:
   build_commands:
-  - npm install
-  - npm install @ionic/cli
-  - npm install axios
-  - ionic build
-  - tar -czvf spotme-web-archive.tar.gz dist
-
+    - 'npm ci'
+    - 'npm run test.unit -- --run'
+    - 'npm run build'
 
 artifacts:
-  - '*archive.tar.gz'
+  - 'dist/**'
   - 'imageRef.properties'
   - 'pipeline.properties'
 
-spinnaker_app: spotme-web
-
-
+spinnaker: spotme-web
 
 environments:
-  - name: feature/     # Matches branches like feature/login or feature/ABC-123
+  - name: feature/
     deploy: true
     spinnaker:
-      pipeline: "deploy-dev"
-      parameters:
-        target_cluster: "k8s-dev-west"
-        
-  - name: develop      # Matches the exact develop branch
+      pipeline: deploy-dev
+  - name: develop
     deploy: true
     spinnaker:
-      pipeline: "deploy-dev"
-
-  - name: master       # Matches the master branch
+      pipeline: deploy-dev
+  - name: master
     deploy: true
     spinnaker:
-      pipeline: "deploy-prod"
+      pipeline: deploy-prod
