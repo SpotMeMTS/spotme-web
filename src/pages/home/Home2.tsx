@@ -1,196 +1,175 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState } from 'react';
 import {
-    IonPage,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardContent,
-    IonImg,
-    IonText,
+  IonButtons,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonMenuButton,
+  IonPage,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/react';
-
-// Import custom CSS for specific styling that Ionic defaults don't cover
+import {
+  add,
+  calendarOutline,
+  chatbubbleOutline,
+  checkmark,
+  chevronForward,
+  locationOutline,
+  lockClosed,
+  peopleOutline,
+  timeOutline,
+} from 'ionicons/icons';
+import NavMenu from '../sidenav/NavMenu';
 import './FeedPage.css';
 
-// Define the interface for a single workout activity
-interface WorkoutActivity {
-    id: number;
-    activityType: string;
-    durationMinutes: number;
-    caloriesBurned: number;
-    date: string;
-    imageUrl: string; // Added for the photo
-}
-
-// --- Simulated API Client ---
-// This object simulates an API client that would typically be in a separate file
-// and handle actual HTTP requests. For this example, it generates dummy data.
-const apiClient = {
-    getWorkoutActivities: async (pageNum: number, itemsPerPage: number): Promise<{ data: WorkoutActivity[], hasMore: boolean }> => {
-        // Simulate network delay
-        await new Promise(resolve => setTimeout(resolve, 500));
-
-        const allPossibleActivities: WorkoutActivity[] = [];
-        const totalActivities = 50; // Max number of dummy activities available
-        const activityTypes = ['Running', 'Weightlifting', 'Cycling', 'Yoga', 'Swimming', 'Hiking', 'CrossFit', 'Pilates'];
-        const imageWidth = 600;
-        const imageHeight = 400;
-
-        // Generate a fixed set of dummy activities for consistent pagination
-        for (let i = 0; i < totalActivities; i++) {
-            const id = i + 1;
-            const randomActivityType = activityTypes[Math.floor(Math.random() * activityTypes.length)];
-            const randomDuration = Math.floor(Math.random() * 90) + 20; // 20-110 minutes
-            const randomCalories = Math.floor(Math.random() * 400) + 150; // 150-550 calories
-            const randomDate = new Date(Date.now() - (id * 24 * 60 * 60 * 1000)).toLocaleDateString('en-US', {
-                year: 'numeric', month: 'long', day: 'numeric'
-            });
-            const imageUrl = `https://placehold.co/${imageWidth}x${imageHeight}/E0E0E0/333333?text=${randomActivityType.replace(/\s/g, '+')}-${id}`;
-
-            allPossibleActivities.push({
-                id: id,
-                activityType: randomActivityType,
-                durationMinutes: randomDuration,
-                caloriesBurned: randomCalories,
-                date: randomDate,
-                imageUrl: imageUrl,
-            });
-        }
-
-        const startIndex = (pageNum - 1) * itemsPerPage;
-        const endIndex = startIndex + itemsPerPage;
-        const slicedActivities = allPossibleActivities.slice(startIndex, endIndex);
-
-        const moreAvailable = endIndex < totalActivities;
-
-        return { data: slicedActivities, hasMore: moreAvailable };
-    }
-};
-// --- End Simulated API Client ---
-
+const spots = [
+  {
+    id: 1,
+    host: 'Maya Chen',
+    initials: 'MC',
+    activity: 'Upper Body Strength',
+    venue: 'Fitness Connection · Allen',
+    date: 'Today',
+    time: '6:30 PM',
+    audience: 'friends',
+    mutuals: 8,
+    goal: '4-week strength block',
+    image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85',
+  },
+  {
+    id: 2,
+    host: 'Jordan Brooks',
+    initials: 'JB',
+    activity: 'Easy 5K Run',
+    venue: 'Watters Creek Trail',
+    date: 'Tomorrow',
+    time: '7:00 AM',
+    audience: 'community',
+    mutuals: 3,
+    goal: '10K prep',
+    image: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=85',
+  },
+  {
+    id: 3,
+    host: 'Alex Rivera',
+    initials: 'AR',
+    activity: 'Leg Day',
+    venue: 'LA Fitness · West Plano',
+    date: 'Tomorrow',
+    time: '5:45 PM',
+    audience: 'friends',
+    mutuals: 5,
+    goal: '',
+    image: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1000&q=85',
+  },
+  {
+    id: 4,
+    host: 'Nina Patel',
+    initials: 'NP',
+    activity: 'Mobility + Core',
+    venue: 'Oak Point Park',
+    date: 'Saturday',
+    time: '9:00 AM',
+    audience: 'community',
+    mutuals: 2,
+    goal: 'Recovery week',
+    image: 'https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=1000&q=85',
+  },
+];
 
 const FeedPage: React.FC = () => {
-    const [activities, setActivities] = useState<WorkoutActivity[]>([]);
-    const [loading, setLoading] = useState<boolean>(false);
-    const [hasMore, setHasMore] = useState<boolean>(true);
-    const [page, setPage] = useState<number>(1);
+  const [filter, setFilter] = useState<'all' | 'friends' | 'community'>('all');
+  const [requested, setRequested] = useState<number[]>([]);
+  const visibleSpots = spots.filter(spot => filter === 'all' || spot.audience === filter);
 
-    // Ref for the IonContent component to attach scroll listener
-    const ionContentRef = useRef<HTMLIonContentElement>(null);
+  const requestSpot = (spotId: number) => {
+    setRequested(current => current.includes(spotId) ? current : [...current, spotId]);
+  };
 
-    // Fetch workout activity data using the apiClient
-    const fetchActivities = useCallback(async (pageNum: number) => {
-        if (!hasMore && pageNum > 1) { // Prevent fetching if no more data and not initial load
-            setLoading(false);
-            return;
-        }
+  return (
+    <>
+      <NavMenu />
+      <IonPage id="main-content">
+        <IonHeader>
+          <IonToolbar>
+            <IonButtons slot="start"><IonMenuButton /></IonButtons>
+            <IonTitle><span className="spot-logo"><span className="spot-logo-mark">S</span>spotme</span></IonTitle>
+          </IonToolbar>
+        </IonHeader>
+        <IonContent>
+          <main className="page-shell dashboard">
+            <header className="dashboard-heading spot-heading">
+              <div>
+                <span className="eyebrow">Find your training partner</span>
+                <h1>Who’s training with you?</h1>
+                <p>Open Spots from friends and your local fitness community.</p>
+              </div>
+              <button className="primary-action" type="button" onClick={() => window.location.href = '/create'}>
+                <IonIcon icon={add} /> Post a Spot
+              </button>
+            </header>
 
-        setLoading(true);
-        try {
-            const itemsPerPage = 10;
-            const { data: newActivities, hasMore: moreAvailable } = await apiClient.getWorkoutActivities(pageNum, itemsPerPage);
+            <section className="spot-loop-strip glass-card">
+              <div><span>01</span><strong>Post</strong><p>What · Where · When</p></div>
+              <IonIcon icon={chevronForward} />
+              <div><span>02</span><strong>Connect</strong><p>One person requests</p></div>
+              <IonIcon icon={chevronForward} />
+              <div><span>03</span><strong>Meet</strong><p>Confirm and coordinate</p></div>
+            </section>
 
-            setActivities(prevActivities => [...prevActivities, ...newActivities]);
-            setHasMore(moreAvailable);
-            setPage(prevPage => prevPage + 1);
-
-        } catch (error) {
-            console.error("Failed to fetch activities:", error);
-            setHasMore(false); // Stop trying to load more on error
-        } finally {
-            setLoading(false);
-        }
-    }, [hasMore]); // Dependency on hasMore to ensure correct behavior when no more data
-
-    // Effect to load initial activities on component mount
-    useEffect(() => {
-        fetchActivities(1);
-    }, [fetchActivities]);
-
-    // Handle scroll event for infinite scrolling
-    const handleScroll = useCallback(async () => {
-        if (ionContentRef.current) {
-            const scrollElement = await ionContentRef.current.getScrollElement();
-            if (scrollElement) {
-                const { scrollTop, scrollHeight, clientHeight } = scrollElement;
-
-                // Check if user has scrolled to the bottom (within a small threshold)
-                // Ensure we only fetch if not already loading and there's potentially more data
-                if (scrollHeight - scrollTop - clientHeight < 50 && !loading && hasMore) {
-                    fetchActivities(page);
-                }
-            }
-        }
-    }, [loading, hasMore, page, fetchActivities]); // Dependencies for useCallback
-
-    // Attach and detach scroll event listener
-    useEffect(() => {
-        const currentRef = ionContentRef.current;
-        if (currentRef) {
-            currentRef.addEventListener('ionScroll', handleScroll);
-        }
-        return () => {
-            if (currentRef) {
-                currentRef.removeEventListener('ionScroll', handleScroll);
-            }
-        };
-    }, [handleScroll]); // Re-run effect if handleScroll changes (due to its dependencies)
-
-    return (
-        <>
-        <IonPage>
-            <IonHeader>
-                <IonToolbar>
-                    <IonTitle className="ion-text-center">My Workout Activity Feed</IonTitle>
-                </IonToolbar>
-            </IonHeader>
-            <IonContent fullscreen scrollEvents={true} ref={ionContentRef}>
-                <div className="feed-container"> {/* This div helps center content */}
-                    {activities.map(activity => (
-                        <IonCard key={activity.id} className="workout-card">
-                            <IonImg
-                                src={activity.imageUrl}
-                                alt={activity.activityType}
-                                onError={(e) => {
-                                    // Fallback for broken images
-                                    const target = e.target as HTMLIonImgElement;
-                                    target.src = `https://placehold.co/600x400/CCCCCC/666666?text=Image+Error`;
-                                }}
-                            />
-                            <IonCardHeader>
-                                <IonCardTitle className="activity-type-title">{activity.activityType}</IonCardTitle>
-                            </IonCardHeader>
-                            <IonCardContent>
-                                <IonText className="activity-detail">
-                                    Duration: <span className="activity-value">{activity.durationMinutes}</span> minutes
-                                </IonText>
-                                <IonText className="activity-detail">
-                                    Calories Burned: <span className="activity-value">{activity.caloriesBurned}</span> kcal
-                                </IonText>
-                                <IonText className="activity-date">
-                                    {activity.date}
-                                </IonText>
-                            </IonCardContent>
-                        </IonCard>
-                    ))}
-                    {loading && (
-                        <div className="loading-indicator">Loading more activities...</div>
-                    )}
-                    {!hasMore && !loading && activities.length > 0 && (
-                        <div className="no-more-posts">You've reached the end of your workout history!</div>
-                    )}
-                    {!hasMore && !loading && activities.length === 0 && (
-                        <div className="no-posts-available">No workout activities available.</div>
-                    )}
+            <section className="spots-feed">
+              <div className="feed-toolbar">
+                <div className="section-heading">
+                  <div><span className="eyebrow">Open Spots</span><h2>Make a plan</h2></div>
                 </div>
-            </IonContent>
-        </IonPage>
-        </>
-    );
+                <div className="spot-filters" aria-label="Spot audience filter">
+                  <button className={filter === 'all' ? 'active' : ''} type="button" onClick={() => setFilter('all')}>All</button>
+                  <button className={filter === 'friends' ? 'active' : ''} type="button" onClick={() => setFilter('friends')}><IonIcon icon={lockClosed} /> Friends</button>
+                  <button className={filter === 'community' ? 'active' : ''} type="button" onClick={() => setFilter('community')}><IonIcon icon={peopleOutline} /> Community</button>
+                </div>
+              </div>
+              <div className="spot-feed-grid">
+                {visibleSpots.map(spot => (
+                  <article key={spot.id} className="spot-card">
+                    <div className="spot-card-image">
+                      <img src={spot.image} alt="" />
+                      <span className={`audience-badge ${spot.audience}`}>
+                        <IonIcon icon={spot.audience === 'friends' ? lockClosed : peopleOutline} />
+                        {spot.audience === 'friends' ? 'Friends only' : 'Community'}
+                      </span>
+                      <span className="open-badge"><i /> Open</span>
+                    </div>
+                    <div className="spot-card-body">
+                      <div className="athlete-line">
+                        <span className="athlete-avatar">{spot.initials}</span>
+                        <div><strong>{spot.host}</strong><span>{spot.mutuals} mutual connections</span></div>
+                      </div>
+                      {spot.goal && <span className="spot-goal">{spot.goal}</span>}
+                      <h3>{spot.activity}</h3>
+                      <div className="spot-details">
+                        <span><IonIcon icon={locationOutline} /> {spot.venue}</span>
+                        <div><span><IonIcon icon={calendarOutline} /> {spot.date}</span><span><IonIcon icon={timeOutline} /> {spot.time}</span></div>
+                      </div>
+                      <button
+                        className={`spot-request ${requested.includes(spot.id) ? 'requested' : ''}`}
+                        type="button"
+                        onClick={() => requestSpot(spot.id)}
+                        disabled={requested.includes(spot.id)}
+                      >
+                        <IonIcon icon={requested.includes(spot.id) ? checkmark : chatbubbleOutline} />
+                        {requested.includes(spot.id) ? 'Request sent' : 'Spot me'}
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </main>
+        </IonContent>
+      </IonPage>
+    </>
+  );
 };
 
 export default FeedPage;

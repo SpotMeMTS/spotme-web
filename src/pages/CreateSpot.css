@@ -1,0 +1,221 @@
+.create-spot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.spot-form-card,
+.spot-audience-card {
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.step-heading {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.step-heading > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  color: #0a100b;
+  background: var(--spot-lime);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.step-heading h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.step-heading p {
+  margin: 0;
+  color: var(--spot-muted);
+  font-size: 0.76rem;
+}
+
+.spot-form-card label {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0 8px;
+  color: #c7cec9;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.spot-form-card label em {
+  color: #657168;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.spot-form-card input {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid var(--spot-border);
+  border-radius: 13px;
+  outline: 0;
+  color: #f4f7f5;
+  background: #0d1410;
+}
+
+.spot-form-card input:focus {
+  border-color: rgba(199, 255, 74, 0.65);
+}
+
+.icon-input {
+  position: relative;
+}
+
+.icon-input ion-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  color: #718078;
+  transform: translateY(-50%);
+}
+
+.icon-input input {
+  padding-left: 43px;
+}
+
+.spot-form-card .step-heading:nth-of-type(2) {
+  margin-top: 42px;
+  padding-top: 28px;
+  border-top: 1px solid var(--spot-border);
+}
+
+.audience-option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  margin-bottom: 11px;
+  padding: 15px;
+  border: 1px solid var(--spot-border);
+  border-radius: 15px;
+  color: #f4f7f5;
+  background: rgba(255, 255, 255, 0.02);
+  text-align: left;
+}
+
+.audience-option > span {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  color: #9ba69f;
+  background: #0c120f;
+}
+
+.audience-option strong {
+  font-size: 0.85rem;
+}
+
+.audience-option p {
+  margin: 3px 0 0;
+  color: var(--spot-muted);
+  font-size: 0.68rem;
+}
+
+.audience-option.selected {
+  border-color: var(--spot-lime);
+  background: rgba(199, 255, 74, 0.06);
+}
+
+.audience-option.selected > span {
+  color: #0a100b;
+  background: var(--spot-lime);
+}
+
+.spot-capacity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  padding-top: 23px;
+  border-top: 1px solid var(--spot-border);
+}
+
+.spot-capacity ion-icon {
+  color: var(--spot-lime);
+}
+
+.spot-capacity > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-capacity strong {
+  font-size: 0.8rem;
+}
+
+.spot-capacity span,
+.privacy-note {
+  color: var(--spot-muted);
+  font-size: 0.66rem;
+}
+
+.spot-audience-card .primary-action {
+  width: 100%;
+}
+
+.privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 15px 0 0;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.privacy-note ion-icon {
+  flex: 0 0 auto;
+}
+
+.spot-created {
+  display: flex;
+  min-height: 430px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.spot-created > span {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border-radius: 24px;
+  color: #0a100b;
+  background: var(--spot-lime);
+  font-size: 2rem;
+}
+
+.spot-created h2 {
+  margin: 24px 0 8px;
+  font-size: 2rem;
+}
+
+.spot-created p {
+  max-width: 480px;
+  margin: 0 0 24px;
+  color: var(--spot-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 780px) {
+  .create-spot-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,142 @@
+.routine-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 46px;
+  padding: 22px;
+}
+
+.routine-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 22px;
+  border-right: 1px solid var(--spot-border);
+}
+
+.routine-summary > div:last-child {
+  border-right: 0;
+}
+
+.routine-summary ion-icon {
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--spot-lime);
+  background: rgba(199, 255, 74, 0.08);
+  font-size: 1.25rem;
+}
+
+.routine-summary span {
+  display: flex;
+  flex-direction: column;
+  color: var(--spot-muted);
+  font-size: 0.72rem;
+}
+
+.routine-summary strong {
+  color: #f4f7f5;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.15rem;
+}
+
+.routine-list {
+  display: grid;
+  gap: 14px;
+}
+
+.routine-list .section-heading {
+  margin-bottom: 3px;
+}
+
+.routine-card {
+  display: grid;
+  grid-template-columns: 82px 1fr 90px 40px;
+  align-items: center;
+  gap: 22px;
+  padding: 20px;
+  box-shadow: none;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.routine-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(199, 255, 74, 0.3);
+}
+
+.routine-number {
+  display: grid;
+  width: 70px;
+  height: 70px;
+  place-items: center;
+  border-radius: 18px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.routine-lime { color: #0a100b; background: var(--spot-lime); }
+.routine-orange { color: #1a0c08; background: var(--spot-orange); }
+.routine-blue { color: #071015; background: #77d8ff; }
+
+.routine-copy > span {
+  color: var(--spot-lime);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.routine-copy h3 {
+  margin: 6px 0 4px;
+  font-size: 1.2rem;
+}
+
+.routine-copy p {
+  margin: 0;
+  color: var(--spot-muted);
+  font-size: 0.76rem;
+}
+
+.routine-progress {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.routine-progress strong {
+  font-size: 1.35rem;
+}
+
+.routine-progress span {
+  color: var(--spot-muted);
+  font-size: 0.65rem;
+}
+
+@media (max-width: 650px) {
+  .routine-summary {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .routine-summary > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--spot-border);
+  }
+
+  .routine-summary > div:last-child {
+    border-bottom: 0;
+  }
+
+  .routine-card {
+    grid-template-columns: 62px 1fr 36px;
+    gap: 14px;
+  }
+
+  .routine-number {
+    width: 58px;
+    height: 58px;
+  }
+
+  .routine-progress {
+    display: none;
+  }
+}

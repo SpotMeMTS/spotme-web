@@ -1,0 +1,90 @@
+.menu-profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 24px 18px 20px;
+  padding: 18px;
+  border: 1px solid var(--spot-border);
+  border-radius: 18px;
+  background: #141e18;
+}
+
+.menu-avatar {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 14px;
+  color: #0a100b;
+  background: var(--spot-lime);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.menu-profile > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.menu-profile strong,
+.menu-profile span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-profile strong {
+  font-size: 0.9rem;
+}
+
+.menu-profile div span {
+  margin-top: 3px;
+  color: var(--spot-muted);
+  font-size: 0.7rem;
+}
+
+.menu-list {
+  padding: 8px 12px;
+  background: transparent;
+}
+
+.menu-list ion-item {
+  --background: transparent;
+  --color: #aab4ad;
+  --detail-icon-color: #657168;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --border-color: transparent;
+  --min-height: 54px;
+  margin: 3px 0;
+  border-radius: 13px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.menu-list ion-item:hover,
+.menu-list ion-item:focus {
+  --color: #eff4f0;
+  --background: rgba(255, 255, 255, 0.045);
+}
+
+.menu-list ion-icon {
+  color: #758178;
+  font-size: 1.08rem;
+}
+
+.menu-logout {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  color: #ff9e89;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 700;
+}

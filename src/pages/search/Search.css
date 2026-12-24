@@ -1,0 +1,131 @@
+.search-hero {
+  padding: 22px 0 40px;
+}
+
+.search-hero h1 {
+  max-width: 760px;
+  margin: 10px 0 30px;
+  font-size: clamp(2.8rem, 6vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+}
+
+.search-hero ion-searchbar {
+  --background: #141d18;
+  --border-radius: 18px;
+  --box-shadow: none;
+  --cancel-button-color: var(--spot-lime);
+  --clear-button-color: #849188;
+  --color: #f4f7f5;
+  --icon-color: var(--spot-lime);
+  --placeholder-color: #67736b;
+  width: min(720px, 100%);
+  height: 70px;
+  margin-left: -8px;
+  padding: 0;
+}
+
+.search-hero ion-searchbar .searchbar-input-container {
+  height: 58px;
+}
+
+.search-hero ion-searchbar .searchbar-input {
+  border: 1px solid var(--spot-border);
+  font-size: 0.94rem;
+}
+
+.search-categories {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.search-categories button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 12px 17px;
+  border: 1px solid var(--spot-border);
+  border-radius: 13px;
+  color: #8f9b93;
+  background: #101713;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-categories button.active {
+  border-color: var(--spot-lime);
+  color: #0a100b;
+  background: var(--spot-lime);
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 270px;
+  padding: clamp(25px, 5vw, 52px);
+}
+
+.search-result-icon {
+  display: grid;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  border-radius: 24px;
+  color: #0a100b;
+  background: var(--spot-lime);
+  font-size: 2rem;
+}
+
+.search-results h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.search-results p {
+  margin: 0;
+  color: var(--spot-muted);
+}
+
+.search-suggestions {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 10px;
+  padding-top: 22px;
+  border-top: 1px solid var(--spot-border);
+}
+
+.search-suggestions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--spot-border);
+  border-radius: 10px;
+  color: #9eaaa2;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 600px) {
+  .search-results {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .search-result-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 19px;
+  }
+
+  .search-suggestions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

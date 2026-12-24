@@ -1,0 +1,144 @@
+.friends-highlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 44px;
+  padding: 32px;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(199, 255, 74, 0.13), transparent 18rem),
+    linear-gradient(145deg, #17201b, #101713);
+}
+
+.friends-highlight h2 {
+  margin: 6px 0 7px;
+  font-size: 2rem;
+}
+
+.friends-highlight p {
+  max-width: 540px;
+  margin: 0;
+  color: var(--spot-muted);
+  line-height: 1.6;
+}
+
+.friend-stack {
+  display: flex;
+  padding-left: 14px;
+}
+
+.friend-stack span,
+.friend-stack strong {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-left: -14px;
+  place-items: center;
+  border: 3px solid #17201b;
+  border-radius: 50%;
+  color: #0a100b;
+  background: var(--spot-lime);
+  font-size: 0.72rem;
+}
+
+.friend-stack span:nth-child(2) { background: #ff7657; }
+.friend-stack span:nth-child(3) { background: #77d8ff; }
+.friend-stack span:nth-child(4) { background: #dca4ff; }
+.friend-stack strong { color: #f4f7f5; background: #263129; }
+
+.friends-count {
+  color: var(--spot-muted);
+  font-size: 0.76rem;
+}
+
+.friend-list {
+  display: grid;
+  gap: 10px;
+}
+
+.friend-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 130px 110px;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  box-shadow: none;
+}
+
+.friend-avatar {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 16px;
+  color: #0a100b;
+  background: var(--spot-lime);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.friend-info h3 {
+  margin: 0 0 3px;
+  font-size: 1rem;
+}
+
+.friend-info p {
+  margin: 0;
+  color: var(--spot-muted);
+  font-size: 0.75rem;
+}
+
+.friend-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #aab4ad;
+  font-size: 0.7rem;
+}
+
+.friend-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spot-lime);
+  box-shadow: 0 0 9px rgba(199, 255, 74, 0.6);
+}
+
+.friend-kudos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border: 1px solid var(--spot-border);
+  border-radius: 10px;
+  color: #aab4ad;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .friends-highlight {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .friend-row {
+    grid-template-columns: 48px 1fr auto;
+  }
+
+  .friend-status {
+    display: none;
+  }
+
+  .friend-kudos {
+    width: 38px;
+    height: 38px;
+    font-size: 0;
+  }
+
+  .friend-kudos ion-icon {
+    font-size: 1rem;
+  }
+}
