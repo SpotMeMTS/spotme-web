@@ -7,16 +7,9 @@ EXPOSE 5173
 EXPOSE 50000
 
 WORKDIR /spotme-web/
+COPY package.json package-lock.json ./
+RUN CYPRESS_INSTALL_BINARY=0 npm ci && npm install -g serve@14.2.3
 COPY . ./
-COPY public/ /spotme-web/public
-COPY src/ /spotme-web/src
-COPY package.json /spotme-web/
-
-RUN npm install -g jwt-decode
-RUN npm install -g axios
-RUN npm install -g @ionic/cli
 RUN npm run build_dev
 
-
-
-ENTRYPOINT ["serve","-s","build_dev"]
+ENTRYPOINT ["serve","-s","dist"]
